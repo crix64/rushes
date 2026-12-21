@@ -9,7 +9,7 @@ on:
 
 jobs:
   testflight:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 45
     env:
       KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
@@ -17,6 +17,12 @@ jobs:
       KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
     steps:
       - uses: actions/checkout@v4
+
+      # App Store Connect exige le SDK iOS 26 (Xcode 26) ou plus récent.
+      - name: Choisir Xcode (dernière version stable)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - name: Vérifier les secrets
         run: |

@@ -13,10 +13,16 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      # App Store Connect exige le SDK iOS 26 (Xcode 26) ou plus récent.
+      - name: Choisir Xcode (dernière version stable)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - name: Version de Xcode
         run: xcodebuild -version
