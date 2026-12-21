@@ -1,0 +1,43 @@
+# project.yml
+# Description du projet Xcode pour XcodeGen (régénéré en CI : `xcodegen generate`).
+name: Rushes
+options:
+  bundleIdPrefix: fr.crix
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 56A99AKXW3
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Rushes:
+    type: application
+    platform: iOS
+    sources:
+      - path: Rushes
+    info:
+      path: Rushes/Info.plist
+      properties:
+        CFBundleDisplayName: Rushes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        NSPhotoLibraryAddUsageDescription: "Rushes enregistre tes vidéos exportées dans Photos."
+        NSPhotoLibraryUsageDescription: "Rushes lit les vidéos et photos que tu choisis pour les monter."
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.crix.rushes
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES

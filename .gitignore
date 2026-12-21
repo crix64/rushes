@@ -1,0 +1,15 @@
+# .gitignore
+# Projet Xcode généré par XcodeGen
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+.DS_Store
+# Secrets
+*.p8
+*.p12
+*.mobileprovision
+.env
