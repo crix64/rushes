@@ -41,3 +41,43 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: YES
+
+  # Version Mac (macOS 13 Ventura et plus, Intel + Apple Silicon), même moteur vidéo que l'iPhone.
+  RushesMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: RushesMac
+      - path: Rushes/Models/Project.swift
+        group: Shared
+      - path: Rushes/Engine/FrameRenderer.swift
+        group: Shared
+      - path: Rushes/Engine/RushesCompositor.swift
+        group: Shared
+      - path: Rushes/Engine/CompositionBuilder.swift
+        group: Shared
+    info:
+      path: RushesMac/Info.plist
+      properties:
+        CFBundleName: Rushes
+        CFBundleDisplayName: Rushes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.video
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "Rushes – usage personnel"
+        NSPhotoLibraryUsageDescription: "Rushes lit les vidéos et photos que tu choisis pour les monter."
+    settings:
+      base:
+        PRODUCT_NAME: Rushes
+        PRODUCT_BUNDLE_IDENTIFIER: fr.crix.rushes.mac
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ONLY_ACTIVE_ARCH: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
